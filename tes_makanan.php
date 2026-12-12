@@ -33,6 +33,7 @@ $dataMakanan = $menu->tampilkanSemua();
                 <th>Kategori</th>
                 <th>Harga</th>
                 <th>Stok</th>
+                <th>Aksi</th>
             </tr>
         </thead>
 
@@ -50,6 +51,17 @@ $dataMakanan = $menu->tampilkanSemua();
                 <td><?= htmlspecialchars($makanan['kategori']); ?></td>
                 <td>Rp <?= number_format($makanan['harga'], 0, ',', '.'); ?></td>
                 <td><?= $makanan['stok']; ?></td>
+                <td>
+    <a href="edit_makanan.php?id=<?= $makanan['id_makanan'] ?>"
+       class="btn btn-warning btn-sm">
+        Edit
+    </a>
+
+    <a href="hapus_makanan.php?id=<?= $makanan['id_makanan'] ?>"
+       class="btn btn-danger btn-sm">
+        Hapus
+    </a>
+</td>
             </tr>
 
         <?php } ?>

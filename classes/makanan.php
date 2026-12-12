@@ -51,6 +51,39 @@ class Makanan {
         return $query->fetch(PDO::FETCH_ASSOC);
     }
 
+    // Method 4: Mengubah data makanan
+    public function editMakanan($id, $nama, $kategori, $harga, $stok) {
+
+        $sql = "UPDATE makanan
+                SET nama_makanan = ?,
+                    kategori = ?,
+                    harga = ?,
+                    stok = ?
+                WHERE id_makanan = ?";
+
+        $query = $this->db->prepare($sql);
+
+        return $query->execute([
+            $nama,
+            $kategori,
+            $harga,
+            $stok,
+            $id
+        ]);
+    }
+
+    // Method 5: Menghapus makanan
+    public function hapusMakanan($id) {
+
+        $sql = "DELETE FROM makanan
+                WHERE id_makanan = ?";
+
+        $query = $this->db->prepare($sql);
+
+        return $query->execute([$id]);
+    }
+
+
 }
 
 ?>
